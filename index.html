@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milestone - NYC Home Buying Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #1a3a6c;
+            --accent: #4caf50;
+            --light: #f5f7fa;
+            --dark: #333;
+            --gray: #e0e0e0;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Authentication Screens */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+            padding: 40px 0;
+        }
+        
+        .auth-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--gray);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            padding: 30px 0;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-header h1 {
+            color: var(--primary);
+        }
+        
+        .welcome-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .welcome-card h2 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-header h3 {
+            color: var(--primary);
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(44, 90, 160, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: var(--gray);
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 4px;
+        }
+        
+        .task-list {
+            list-style: none;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        
+        .task-checkbox {
+            margin-right: 10px;
+        }
+        
+        .task-completed {
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        .document-list {
+            list-style: none;
+        }
+        
+        .document-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray);
+        }
+        
+        .document-item:last-child {
+            border-bottom: none;
+        }
+        
+        .document-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .document-icon {
+            color: var(--primary);
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .team-member {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--gray);
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+            overflow: hidden;
+        }
+        
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-role {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Messages */
+        .message-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--gray);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .message-item:hover {
+            background-color: rgba(0,0,0,0.02);
+        }
+        
+        .message-item.unread {
+            background-color: rgba(44, 90, 160, 0.05);
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .message-preview {
+            color: #666;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .message-time {
+            color: #888;
+            font-size: 0.8rem;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 4px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 1100;
+            display: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-20 {
+            margin-top: 20px;
+        }
+        
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-home"></i>
+                    <span>Milestone</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="documents">Documents</a></li>
+                        <li><a href="#" class="nav-link" data-page="team">My Team</a></li>
+                        <li><a href="#" class="nav-link" data-page="messages">Messages</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <span id="user-name">Guest</span>
+                    <button class="btn btn-outline" id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Authentication Screens -->
+    <div id="auth-screens">
+        <div class="auth-container" id="login-screen">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Welcome to Milestone</h2>
+                    <p>Sign in to continue your home buying journey</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="show-register">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-container hidden" id="register-screen">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Create Your Account</h2>
+                    <p>Start your NYC home buying journey</p>
+                </div>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-role">I am a</label>
+                        <select id="register-role" class="form-control" required>
+                            <option value="">Select your role</option>
+                            <option value="buyer">Home Buyer</option>
+                            <option value="realtor">Realtor</option>
+                            <option value="lender">Lender</option>
+                            <option value="attorney">Attorney</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Content -->
+    <div id="app-content" class="hidden">
+        <!-- Dashboard Page -->
+        <section id="dashboard-page" class="dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Home Buying Dashboard</h1>
+                    <button class="btn btn-primary" id="add-task-btn">Add Task</button>
+                </div>
+                
+                <div class="welcome-card">
+                    <h2>Welcome back, <span id="welcome-name">User</span>!</h2>
+                    <p>You're making great progress on your home buying journey. Here's your current status:</p>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Home Buying Timeline</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                        </div>
+                        <p>Your estimated closing date: <strong>October 15, 2023</strong></p>
+                        <div class="progress-bar mt-20">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <p class="text-center">65% Complete</p>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Current Tasks</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                        </div>
+                        <ul class="task-list" id="task-list">
+                            <li class="task-item">
+                                <input type="checkbox" class="task-checkbox" checked>
+                                <span class="task-completed">Submit mortgage application</span>
+                            </li>
+                            <li class="task-item">
+                                <input type="checkbox" class="task-checkbox" checked>
+                                <span class="task-completed">Home inspection scheduled</span>
+                            </li>
+                            <li class="task-item">
+                                <input type="checkbox" class="task-checkbox">
+                                <span>Review purchase agreement</span>
+                            </li>
+                            <li class="task-item">
+                                <input type="checkbox" class="task-checkbox">
+                                <span>Secure homeowners insurance</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Recent Documents</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                        </div>
+                        <ul class="document-list" id="recent-documents">
+                            <li class="document-item">
+                                <div class="document-info">
+                                    <i class="fas fa-file-pdf document-icon"></i>
+                                    <span>Mortgage Application.pdf</span>
+                                </div>
+                                <span>2 days ago</span>
+                            </li>
+                            <li class="document-item">
+                                <div class="document-info">
+                                    <i class="fas fa-file-image document-icon"></i>
+                                    <span>Property Photos.zip</span>
+                                </div>
+                                <span>5 days ago</span>
+                            </li>
+                            <li class="document-item">
+                                <div class="document-info">
+                                    <i class="fas fa-file-contract document-icon"></i>
+                                    <span>Purchase Agreement.docx</span>
+                                </div>
+                                <span>1 week ago</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Property Search</h3>
+                        <div class="card-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    <p>Based on your preferences, we've found 12 properties that match your criteria.</p>
+                    <button class="btn btn-primary mt-20" id="view-properties-btn">View Matching Properties</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documents Page -->
+        <section id="documents-page" class="dashboard hidden">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Document Center</h1>
+                    <button class="btn btn-primary" id="upload-doc-btn">Upload Document</button>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Mortgage Documents</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                            </div>
+                        </div>
+                        <ul class="document-list" id="mortgage-documents">
+                            <li class="document-item">
+                                <div class="document-info">
+                                    <i class="fas fa-file-pdf document-icon"></i>
+                                    <span>Pre-approval Letter.pdf</span>
+                                </div>
+                                <button class="btn btn-outline download-btn">Download</button>
+                            </li>
+                            <li class="document-item">
+                                <div class="document-info">
+                                    <i class="fas fa-file-pdf document-icon"></i>
+                                    <span>Loan Estimate.pdf</span>
+                                </div>
+                                <button class="btn btn-outline download-btn">Download</button>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Property Documents</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                        </div>
+                        <ul class="document-list" id="property-documents">
+                            <li class="document-item">
+                                <div class="document-info">
+                                    <i class="fas fa-file-contract document-icon"></i>
+                                    <span>Purchase Agreement.docx</span>
+                                </div>
+                                <button class="btn btn-outline download-btn">Download</button>
+                            </li>
+                            <li class="document-item">
+                                <div class="document-info">
+                                    <i class="fas fa-file-pdf document-icon"></i>
+                                    <span>Inspection Report.pdf</span>
+                                </div>
+                                <button class="btn btn-outline download-btn">Download</button>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Legal Documents</h3>
+                            <div class="card-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                        </div>
+                        <ul class="document-list" id="legal-documents">
+                            <li class="document-item">
+                                <div class="document-info">
+                                    <i class="fas fa-file-signature document-icon"></i>
+                                    <span>Attorney Review.docx</span>
+                                </div>
+                                <button class="btn btn-outline download-btn">Download</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Page -->
+        <section id="team-page" class="dashboard hidden">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Your Home Buying Team</h1>
+                    <button class="btn btn-primary" id="add-member-btn">Add Team Member</button>
+                </div>
+                
+                <div class="team-grid" id="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="https://i.pravatar.cc/150?img=12" alt="Sarah Johnson">
+                        </div>
+                        <h3>Sarah Johnson</h3>
+                        <p class="member-role">Real Estate Agent</p>
+                        <p>ABC Realty</p>
+                        <button class="btn btn-outline mt-20 message-member-btn" data-member="sarah">Message</button>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="https://i.pravatar.cc/150?img=8" alt="Michael Chen">
+                        </div>
+                        <h3>Michael Chen</h3>
+                        <p class="member-role">Mortgage Lender</p>
+                        <p>Citywide Bank</p>
+                        <button class="btn btn-outline mt-20 message-member-btn" data-member="michael">Message</button>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="https://i.pravatar.cc/150?img=5" alt="Jennifer Martinez">
+                        </div>
+                        <h3>Jennifer Martinez</h3>
+                        <p class="member-role">Real Estate Attorney</p>
+                        <p>Martinez Law Firm</p>
+                        <button class="btn btn-outline mt-20 message-member-btn" data-member="jennifer">Message</button>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="https://i.pravatar.cc/150?img=19" alt="David Wilson">
+                        </div>
+                        <h3>David Wilson</h3>
+                        <p class="member-role">Home Inspector</p>
+                        <p>Thorough Inspections</p>
+                        <button class="btn btn-outline mt-20 message-member-btn" data-member="david">Message</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages Page -->
+        <section id="messages-page" class="dashboard hidden">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Messages</h1>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Conversations</h3>
+                        </div>
+                        <div id="conversations-list">
+                            <div class="message-item unread" data-conversation="sarah">
+                                <div class="message-header">
+                                    <span class="message-sender">Sarah Johnson</span>
+                                    <span class="message-time">2 hours ago</span>
+                                </div>
+                                <div class="message-preview">I found a property that matches your criteria perfectly. Would you like to schedule a viewing?</div>
+                            </div>
+                            <div class="message-item" data-conversation="michael">
+                                <div class="message-header">
+                                    <span class="message-sender">Michael Chen</span>
+                                    <span class="message-time">1 day ago</span>
+                                </div>
+                                <div class="message-preview">Your mortgage application has been approved! Next steps are to review the loan estimate.</div>
+                            </div>
+                            <div class="message-item" data-conversation="jennifer">
+                                <div class="message-header">
+                                    <span class="message-sender">Jennifer Martinez</span>
+                                    <span class="message-time">3 days ago</span>
+                                </div>
+                                <div class="message-preview">I've reviewed the purchase agreement and have a few suggestions. Let's discuss tomorrow.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 id="message-compose-title">New Message</h3>
+                        </div>
+                        <form id="message-form">
+                            <div class="form-group">
+                                <label for="message-to">To</label>
+                                <select id="message-to" class="form-control">
+                                    <option value="">Select a team member</option>
+                                    <option value="sarah">Sarah Johnson (Agent)</option>
+                                    <option value="michael">Michael Chen (Lender)</option>
+                                    <option value="jennifer">Jennifer Martinez (Attorney)</option>
+                                    <option value="david">David Wilson (Inspector)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message-subject">Subject</label>
+                                <input type="text" id="message-subject" class="form-control" placeholder="Message subject">
+                            </div>
+                            <div class="form-group">
+                                <label for="message-body">Message</label>
+                                <textarea id="message-body" class="form-control" rows="5" placeholder="Type your message here"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="send-message-btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Task</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="task-form">
+                <div class="form-group">
+                    <label for="task-title">Task Title</label>
+                    <input type="text" id="task-title" class="form-control" placeholder="Enter task title" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-due">Due Date</label>
+                    <input type="date" id="task-due" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-assignee">Assign To</label>
+                    <select id="task-assignee" class="form-control">
+                        <option value="me">Myself</option>
+                        <option value="agent">Real Estate Agent</option>
+                        <option value="lender">Lender</option>
+                        <option value="attorney">Attorney</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="upload-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Document</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="upload-form">
+                <div class="form-group">
+                    <label for="doc-name">Document Name</label>
+                    <input type="text" id="doc-name" class="form-control" placeholder="Enter document name" required>
+                </div>
+                <div class="form-group">
+                    <label for="doc-category">Category</label>
+                    <select id="doc-category" class="form-control" required>
+                        <option value="">Select category</option>
+                        <option value="mortgage">Mortgage</option>
+                        <option value="property">Property</option>
+                        <option value="legal">Legal</option>
+                        <option value="inspection">Inspection</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="doc-file">Select File</label>
+                    <input type="file" id="doc-file" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Upload Document</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="add-member-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Team Member</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="add-member-form">
+                <div class="form-group">
+                    <label for="member-name">Full Name</label>
+                    <input type="text" id="member-name" class="form-control" placeholder="Enter team member name" required>
+                </div>
+                <div class="form-group">
+                    <label for="member-role">Role</label>
+                    <select id="member-role" class="form-control" required>
+                        <option value="">Select role</option>
+                        <option value="agent">Real Estate Agent</option>
+                        <option value="lender">Lender</option>
+                        <option value="attorney">Attorney</option>
+                        <option value="inspector">Home Inspector</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="member-company">Company</label>
+                    <input type="text" id="member-company" class="form-control" placeholder="Enter company name">
+                </div>
+                <div class="form-group">
+                    <label for="member-email">Email</label>
+                    <input type="email" id="member-email" class="form-control" placeholder="Enter email address">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Team Member</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="properties-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Matching Properties</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="properties-list">
+                <div class="property-item" style="padding: 15px; border-bottom: 1px solid #e0e0e0;">
+                    <h4>123 Park Avenue, Manhattan</h4>
+                    <p>2 bed, 2 bath | $1,250,000</p>
+                    <p>Beautiful pre-war apartment with original details and modern updates.</p>
+                    <button class="btn btn-outline mt-10">View Details</button>
+                </div>
+                <div class="property-item" style="padding: 15px; border-bottom: 1px solid #e0e0e0;">
+                    <h4>456 Riverside Drive, Upper West Side</h4>
+                    <p>3 bed, 2 bath | $1,850,000</p>
+                    <p>Spacious condo with river views and building amenities.</p>
+                    <button class="btn btn-outline mt-10">View Details</button>
+                </div>
+                <div class="property-item" style="padding: 15px;">
+                    <h4>789 Brooklyn Heights, Brooklyn</h4>
+                    <p>2 bed, 1.5 bath | $975,000</p>
+                    <p>Charming brownstone with garden and recent renovation.</p>
+                    <button class="btn btn-outline mt-10">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // DOM Elements
+        const authScreens = document.getElementById('auth-screens');
+        const appContent = document.getElementById('app-content');
+        const loginScreen = document.getElementById('login-screen');
+        const registerScreen = document.getElementById('register-screen');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showRegisterLink = document.getElementById('show-register');
+        const showLoginLink = document.getElementById('show-login');
+        const logoutBtn = document.getElementById('logout-btn');
+        const userName = document.getElementById('user-name');
+        const welcomeName = document.getElementById('welcome-name');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('section');
+        const taskModal = document.getElementById('task-modal');
+        const uploadModal = document.getElementById('upload-modal');
+        const addMemberModal = document.getElementById('add-member-modal');
+        const propertiesModal = document.getElementById('properties-modal');
+        const addTaskBtn = document.getElementById('add-task-btn');
+        const uploadDocBtn = document.getElementById('upload-doc-btn');
+        const addMemberBtn = document.getElementById('add-member-btn');
+        const viewPropertiesBtn = document.getElementById('view-properties-btn');
+        const closeModalBtns = document.querySelectorAll('.close-modal');
+        const taskForm = document.getElementById('task-form');
+        const uploadForm = document.getElementById('upload-form');
+        const addMemberForm = document.getElementById('add-member-form');
+        const messageForm = document.getElementById('message-form');
+        const messageTo = document.getElementById('message-to');
+        const messageSubject = document.getElementById('message-subject');
+        const messageBody = document.getElementById('message-body');
+        const sendMessageBtn = document.getElementById('send-message-btn');
+        const messageComposeTitle = document.getElementById('message-compose-title');
+        const taskList = document.getElementById('task-list');
+        const teamGrid = document.getElementById('team-grid');
+        const conversationsList = document.getElementById('conversations-list');
+        const notification = document.getElementById('notification');
+
+        // Check if user is logged in
+        function checkAuthStatus() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            
+            if (isLoggedIn === 'true' && currentUser.name) {
+                showApp(currentUser);
+            } else {
+                showAuth();
+            }
+        }
+
+        // Show authentication screens
+        function showAuth() {
+            authScreens.classList.remove('hidden');
+            appContent.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+            registerScreen.classList.add('hidden');
+        }
+
+        // Show main app
+        function showApp(user) {
+            authScreens.classList.add('hidden');
+            appContent.classList.remove('hidden');
+            userName.textContent = user.name;
+            welcomeName.textContent = user.name;
+            
+            // Show dashboard by default
+            showPage('dashboard');
+        }
+
+        // Show specific page
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            document.getElementById(`${pageId}-page`).classList.remove('hidden');
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.style.display = 'block';
+            notification.style.backgroundColor = type === 'success' ? '#4caf50' : '#e74c3c';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Event Listeners
+        showRegisterLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginScreen.classList.add('hidden');
+            registerScreen.classList.remove('hidden');
+        });
+
+        showLoginLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            registerScreen.classList.add('hidden');
+            loginScreen.classList.remove('hidden');
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation
+            if (email && password) {
+                // In a real app, this would be an API call
+                const user = {
+                    name: email.split('@')[0],
+                    email: email,
+                    role: 'buyer'
+                };
+                
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                showApp(user);
+                showNotification('Successfully logged in!');
+            } else {
+                showNotification('Please enter both email and password', 'error');
+            }
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const role = document.getElementById('register-role').value;
+            
+            // Simple validation
+            if (name && email && password && role) {
+                // In a real app, this would be an API call
+                const user = {
+                    name: name,
+                    email: email,
+                    role: role
+                };
+                
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                showApp(user);
+                showNotification('Account created successfully!');
+            } else {
+                showNotification('Please fill all fields', 'error');
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            showAuth();
+            showNotification('You have been logged out');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.getAttribute('data-page');
+                showPage(page);
+            });
+        });
+
+        // Modal functionality
+        addTaskBtn.addEventListener('click', () => {
+            taskModal.style.display = 'flex';
+        });
+
+        uploadDocBtn.addEventListener('click', () => {
+            uploadModal.style.display = 'flex';
+        });
+
+        addMemberBtn.addEventListener('click', () => {
+            addMemberModal.style.display = 'flex';
+        });
+
+        viewPropertiesBtn.addEventListener('click', () => {
+            propertiesModal.style.display = 'flex';
+        });
+
+        closeModalBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                taskModal.style.display = 'none';
+                uploadModal.style.display = 'none';
+                addMemberModal.style.display = 'none';
+                propertiesModal.style.display = 'none';
+            });
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === taskModal) {
+                taskModal.style.display = 'none';
+            }
+            if (e.target === uploadModal) {
+                uploadModal.style.display = 'none';
+            }
+            if (e.target === addMemberModal) {
+                addMemberModal.style.display = 'none';
+            }
+            if (e.target === propertiesModal) {
+                propertiesModal.style.display = 'none';
+            }
+        });
+
+        taskForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('task-title').value;
+            const dueDate = document.getElementById('task-due').value;
+            const assignee = document.getElementById('task-assignee').value;
+            
+            // Add new task to the list
+            const newTask = document.createElement('li');
+            newTask.className = 'task-item';
+            newTask.innerHTML = `
+                <input type="checkbox" class="task-checkbox">
+                <span>${title} (Due: ${dueDate})</span>
+            `;
+            taskList.appendChild(newTask);
+            
+            // Add event listener to the new checkbox
+            newTask.querySelector('.task-checkbox').addEventListener('change', function() {
+                const taskText = this.nextElementSibling;
+                if (this.checked) {
+                    taskText.classList.add('task-completed');
+                } else {
+                    taskText.classList.remove('task-completed');
+                }
+            });
+            
+            taskModal.style.display = 'none';
+            taskForm.reset();
+            showNotification('Task added successfully!');
+        });
+
+        uploadForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const docName = document.getElementById('doc-name').value;
+            const category = document.getElementById('doc-category').value;
+            
+            // Add document to the appropriate category list
+            const documentList = document.getElementById(`${category}-documents`);
+            if (documentList) {
+                const newDoc = document.createElement('li');
+                newDoc.className = 'document-item';
+                newDoc.innerHTML = `
+                    <div class="document-info">
+                        <i class="fas fa-file document-icon"></i>
+                        <span>${docName}</span>
+                    </div>
+                    <button class="btn btn-outline download-btn">Download</button>
+                `;
+                documentList.appendChild(newDoc);
+                
+                // Add event listener to the download button
+                newDoc.querySelector('.download-btn').addEventListener('click', function() {
+                    showNotification('Document download started');
+                });
+            }
+            
+            // Also add to recent documents
+            const recentDocs = document.getElementById('recent-documents');
+            const newRecentDoc = document.createElement('li');
+            newRecentDoc.className = 'document-item';
+            newRecentDoc.innerHTML = `
+                <div class="document-info">
+                    <i class="fas fa-file document-icon"></i>
+                    <span>${docName}</span>
+                </div>
+                <span>Just now</span>
+            `;
+            recentDocs.insertBefore(newRecentDoc, recentDocs.firstChild);
+            
+            uploadModal.style.display = 'none';
+            uploadForm.reset();
+            showNotification('Document uploaded successfully!');
+        });
+
+        addMemberForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('member-name').value;
+            const role = document.getElementById('member-role').value;
+            const company = document.getElementById('member-company').value;
+            
+            // Add new team member
+            const roleTitles = {
+                'agent': 'Real Estate Agent',
+                'lender': 'Mortgage Lender',
+                'attorney': 'Real Estate Attorney',
+                'inspector': 'Home Inspector',
+                'other': 'Team Member'
+            };
+            
+            const newMember = document.createElement('div');
+            newMember.className = 'team-member';
+            newMember.innerHTML = `
+                <div class="member-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>${name}</h3>
+                <p class="member-role">${roleTitles[role]}</p>
+                <p>${company}</p>
+                <button class="btn btn-outline mt-20 message-member-btn">Message</button>
+            `;
+            teamGrid.appendChild(newMember);
+            
+            // Add event listener to the message button
+            newMember.querySelector('.message-member-btn').addEventListener('click', function() {
+                showPage('messages');
+                messageTo.value = name.toLowerCase().replace(' ', '');
+                messageComposeTitle.textContent = `Message ${name}`;
+            });
+            
+            addMemberModal.style.display = 'none';
+            addMemberForm.reset();
+            showNotification('Team member added successfully!');
+        });
+
+        // Task completion functionality
+        document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const taskText = this.nextElementSibling;
+                if (this.checked) {
+                    taskText.classList.add('task-completed');
+                } else {
+                    taskText.classList.remove('task-completed');
+                }
+            });
+        });
+
+        // Document download functionality
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                showNotification('Document download started');
+            });
+        });
+
+        // Message team member functionality
+        document.querySelectorAll('.message-member-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const member = this.getAttribute('data-member');
+                showPage('messages');
+                messageTo.value = member;
+                messageComposeTitle.textContent = `Message ${this.parentElement.querySelector('h3').textContent}`;
+            });
+        });
+
+        // Conversation selection
+        document.querySelectorAll('.message-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const conversation = this.getAttribute('data-conversation');
+                const sender = this.querySelector('.message-sender').textContent;
+                
+                // Remove unread status
+                this.classList.remove('unread');
+                
+                // Update message form
+                messageTo.value = conversation;
+                messageComposeTitle.textContent = `Message ${sender}`;
+                messageSubject.value = `Re: ${this.querySelector('.message-preview').textContent}`;
+                messageBody.value = `\n\n--- Original Message ---\n${this.querySelector('.message-preview').textContent}`;
+            });
+        });
+
+        // Send message functionality
+        messageForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const to = messageTo.value;
+            const subject = messageSubject.value;
+            const body = messageBody.value;
+            
+            if (!to) {
+                showNotification('Please select a recipient', 'error');
+                return;
+            }
+            
+            // In a real app, this would send the message to the server
+            showNotification('Message sent successfully!');
+            messageForm.reset();
+            messageComposeTitle.textContent = 'New Message';
+        });
+
+        // Initialize app
+        checkAuthStatus();
+    </script>
+</body>
+</html>
